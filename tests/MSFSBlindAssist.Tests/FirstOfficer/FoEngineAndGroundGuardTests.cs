@@ -56,6 +56,7 @@ public class FoEngineAndGroundGuardTests
         AssertGuardFirst(PMDG777FlowDefinitions.Build(), "COCKPIT_PREP", "CP_ENGINES_STOPPED", Pmdg777State.EnginesStoppedField);
         AssertGuardFirst(Md11FoFlowDefinitions.Build(), "POWER_UP", "PU_ENGINES_STOPPED", "FO_ENGINES_STOPPED");
         AssertGuardFirst(L1011FoFlowDefinitions.Build(), "POWER_UP", "PU_ENGINES_STOPPED", "FO_ENGINES_STOPPED");
+        AssertGuardFirst(MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoFlowDefinitions.Build(), "POWER_UP", "PU_ENGINES_STOPPED", "FO_ENGINES_STOPPED");
     }
 
     [Fact]
@@ -78,6 +79,8 @@ public class FoEngineAndGroundGuardTests
         AssertGuardFirst(L1011FoFlowDefinitions.Build(), "SHUTDOWN", "SD_ON_GROUND", "SIM_ON_GROUND");
         // The TriStar's After Landing zeroes the trim and stows the speed brake lever: never airborne either.
         AssertGuardFirst(L1011FoFlowDefinitions.Build(), "AFTER_LANDING", "AL_ON_GROUND", "SIM_ON_GROUND");
+        AssertGuardFirst(MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoFlowDefinitions.Build(), "SHUTDOWN", "SD_ON_GROUND", "SIM_ON_GROUND");
+        AssertGuardFirst(MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoFlowDefinitions.Build(), "SECURE", "SC_ON_GROUND", "SIM_ON_GROUND");
     }
 
     private static void AssertPowerWaitBefore<T>(IEnumerable<FlowDefinition<T>> flows, string flowId, string waitId,
@@ -186,6 +189,10 @@ public class FoEngineAndGroundGuardTests
         var tristar = new L1011FoStateEvaluator();
         foreach (var id in new[] { "PK_FUEL_IGN_OFF", "SD_FUEL_PUMPS", "SD_BATTERY_OFF", "PK_INS_OFF" })
             Assert.True(GuardOf(L1011FoChecklistDefinitions.Build(), id)(tristar), id);
+
+        var b757 = new MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoStateEvaluator();
+        foreach (var id in new[] { "PU_FUEL_CUTOFF", "SD_FUEL_CUTOFF", "SC_IRS", "SC_BATTERY" })
+            Assert.True(GuardOf(MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoChecklistDefinitions.Build(), id)(b757), id);
     }
 
     [Fact]

@@ -9,8 +9,10 @@ using A380 = MSFSBlindAssist.FirstOfficer.FBWA380;
 using HwA330 = MSFSBlindAssist.FirstOfficer.HWA330;
 using Md11 = MSFSBlindAssist.FirstOfficer.MD11;
 using TriStar = MSFSBlindAssist.FirstOfficer.L1011;
+using B757 = MSFSBlindAssist.FirstOfficer.BBS757;
 using B737 = MSFSBlindAssist.FirstOfficer.PMDG737;
 using IFly737 = MSFSBlindAssist.FirstOfficer.IFly737;
+using IniA350 = MSFSBlindAssist.FirstOfficer.A350;
 
 namespace MSFSBlindAssist.Tests.FirstOfficer;
 
@@ -98,6 +100,14 @@ public class FoChecklistRefinementTests
     [Fact] public void L1011_BeforeStartTail()
     { AssertBeforeStartTail(TriStar.L1011FoChecklistDefinitions.Build());
       AssertBeforeStartFlowTail(TriStar.L1011FoFlowDefinitions.Build()); }
+
+    [Fact] public void B757_BeforeStartTail()
+    { AssertBeforeStartTail(B757.Bbs757FoChecklistDefinitions.Build());
+      AssertBeforeStartFlowTail(B757.Bbs757FoFlowDefinitions.Build()); }
+
+    [Fact] public void A350_BeforeStartTail()
+    { AssertBeforeStartTail(IniA350.A350ChecklistDefinitions.Build());
+      AssertBeforeStartFlowTail(IniA350.A350FlowDefinitions.Build()); }
 
     // ---- A320 family follows the Nov 2021 Airbus card: no line markers, no Before/After Takeoff read-backs ----
     [Fact] public void A320_Readbacks_FollowTheAirbusCard()
